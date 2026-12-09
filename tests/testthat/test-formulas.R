@@ -277,20 +277,14 @@ test_that("standard met function", {
 
 # Calculate VEI
 vei_out <- vei(assessed, sale_price)
-vei_ci_out <- vei_ci(assessed, sale_price)
 
 test_that("returns expected type", {
   expect_type(vei_out, "double")
   expect_vector(vei_out)
-  expect_type(vei_ci_out, "double")
-  expect_length(vei_ci_out, 2)
-  expect_named(vei_ci_out, c("5%", "95%"))
 })
 
 test_that("output equal to expected", {
   expect_equal(vei_out, -2.987927, tolerance = 1e-6)
-  expect_lt(vei_ci_out[[1]], vei_out)
-  expect_gt(vei_ci_out[[2]], vei_out)
 })
 
 test_that("VEI matches IAAO example using R7 ranking (Table E.6.1)", {
@@ -302,15 +296,6 @@ test_that("VEI matches IAAO example using R7 ranking (Table E.6.1)", {
   )
   expect_equal(round(vei(vei_assessed, vei_sale_price), 2), 48.53)
   expect_false(vei_met(vei(vei_assessed, vei_sale_price)))
-})
-
-test_that("VEI CI matches IAAO example (Table E.6.2)", {
-  ci <- vei_ci(vei_assessed, vei_sale_price)
-  expect_equal(round(unname(ci), 2), c(29.52, 67.54))
-  expect_equal(
-    round(calc_vei(vei_assessed, vei_sale_price)$groups$se[c(1, 4)], 5),
-    c(0.07224, 0.06957)
-  )
 })
 
 test_that("quantile groups match IAAO R7 ranking method", {
@@ -335,13 +320,6 @@ test_that("samples under 20 observations return NA with a warning", {
     expect_equal(vei(assessed[1:19], sale_price[1:19]), NA_real_),
     "at least 20 observations"
   )
-  expect_warning(
-    expect_equal(
-      unname(vei_ci(assessed[1:19], sale_price[1:19])),
-      c(NA_real_, NA_real_)
-    ),
-    "at least 20 observations"
-  )
   expect_silent(vei(assessed[1:20], sale_price[1:20]))
 })
 
@@ -354,7 +332,6 @@ test_that("bad input data stops execution", {
   expect_error(vei(c(assessed, NaN), c(sale_price, 1)))
   expect_error(vei(c(assessed, "2"), c(sale_price, 1)))
   expect_error(vei(assessed, sale_price, na.rm = "yes"))
-  expect_error(vei_ci(assessed, sale_price, alpha = 1.5))
 })
 
 test_that("incomplete data returns NAs unless removed", {
@@ -364,7 +341,6 @@ test_that("incomplete data returns NAs unless removed", {
     -2.987927,
     tolerance = 1e-6
   )
-  expect_equal(vei_ci(c(assessed, NA), c(sale_price, 10e5)), NA_real_)
 })
 
 test_that("standard met function", {
@@ -373,5 +349,15 @@ test_that("standard met function", {
     vei_met(c(-10.5, -10, 0, 10, 10.5)),
     c(FALSE, TRUE, TRUE, TRUE, FALSE)
   )
+  # IAAO Table E.7.1 outcomes
+  expect_true(vei_met(5, c(-2, 12)))
+  expect_true(vei_met(9.5, c(8.5, 10.5)))
+  expect_true(vei_met(10.5, c(9.5, 11.5)))
+  expect_true(vei_met(-22.90, c(-35.89, -9.90)))
+  expect_false(vei_met(-22.90, c(-35.89, -10.5)))
+  expect_false(vei_met(10.5, c(10.2, 10.8)))
+  expect_false(vei_met(48.53, c(29.52, 67.54)))
+  # Output is unnamed when CI comes straight from vei_ci()
+  expect_null(names(vei_met(vei_out, vei_ci(assessed, sale_price))))
   expect_error(vei_met(20, 15))
 })

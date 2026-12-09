@@ -10,7 +10,7 @@ vei(assessed, sale_price, na.rm = FALSE)
 
 vei_ci(assessed, sale_price, alpha = 0.1, na.rm = FALSE)
 
-vei_met(x)
+vei_met(x, ci = NULL)
 }
 \arguments{
 \item{assessed}{A numeric vector of assessed values. Must be the same
@@ -29,6 +29,9 @@ recommended by the IAAO.}
 
 \item{x}{Numeric vector of sales ratio statistic(s) to check
 against IAAO/Quintos standards.}
+
+\item{ci}{Optional. A two-long numeric vector containing the lower and
+upper VEI confidence limits, as returned by \code{vei_ci()}.}
 }
 \description{
 VEI is a measure of vertical equity. It compares the median ratio
@@ -56,7 +59,7 @@ A VEI outside of the acceptable range should be tested for statistical
 significance using \code{\link[=vei_ci]{vei_ci()}}. The confidence interval is built from the
 standard errors of the log median ratios of the first and last quantile
 groups. If the confidence interval overlaps the -10 to 10 range, the VEI
-is still considered acceptable.
+is still considered acceptable. See \code{\link[=vei_met]{vei_met()}}.
 
 VEI requires at least 20 observations (10 per group). Smaller
 samples return \code{NA} with a warning.
@@ -69,7 +72,8 @@ input vectors.
 \item \code{vei_ci()}: Returns upper and lower CI as a named vector.
 
 \item \code{vei_met()}: Returns TRUE when input VEI meets IAAO standards
-(between -10 and 10).
+(between -10 and 10). If \code{ci} is supplied, also returns TRUE when
+the VEI is outside this range but its confidence interval overlaps it.
 
 }}
 \examples{

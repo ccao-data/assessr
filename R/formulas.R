@@ -406,7 +406,7 @@ calc_vei <- function(assessed, sale_price, alpha = 0.10) {
 #'   significance using [vei_ci()]. The confidence interval is built from the
 #'   standard errors of the log median ratios of the first and last quantile
 #'   groups. If the confidence interval overlaps the -10 to 10 range, the VEI
-#'   is still considered acceptable.
+#'   is still considered acceptable. See [vei_met()].
 #'
 #'   VEI requires at least 20 observations (10 per group). Smaller
 #'   samples return `NA` with a warning.
@@ -469,10 +469,23 @@ prb_met <- function(x) x >= -0.05 & x <= 0.05
 mki_met <- function(x) x >= 0.95 & x <= 1.05
 
 #' @describeIn vei Returns TRUE when input VEI meets IAAO standards
-#'   (between -10 and 10).
+#'   (between -10 and 10). If \code{ci} is supplied, also returns TRUE when
+#'   the VEI is outside this range but its confidence interval overlaps it.
 #' @inheritParams cod_met
+#' @param ci Optional. A two-long numeric vector containing the lower and
+#'   upper VEI confidence limits, as returned by \code{vei_ci()}.
 #' @export
-vei_met <- function(x) x >= -10 & x <= 10
+vei_met <- function(x, ci = NULL) {
+  in_range <- x >= -10 & x <= 10
+  if (is.null(ci)) {
+    return(in_range)
+  }
+  stopifnot(is.numeric(ci), length(ci) == 2)
+
+  # A VEI outside the acceptable range still passes if its confidence interval
+  # overlaps the range
+  unname(in_range | (ci[1] <= 10 & ci[2] >= -10))
+}
 
 ##### Median_ratio_met #####
 
