@@ -25,6 +25,12 @@ test_that("output equal to expected", {
   expect_true(chased_out)
 })
 
+test_that("cdf and dist methods return expected output", {
+  expect_true(detect_chasing(chased_ratios, method = "cdf"))
+  expect_true(detect_chasing(chased_ratios, method = "dist"))
+  expect_false(detect_chasing(normal_ratios, method = "cdf"))
+})
+
 test_that("bad input data stops execution", {
   expect_error(detect_chasing(numeric(0)))
   expect_error(detect_chasing(c(sample_ratios, Inf)))
