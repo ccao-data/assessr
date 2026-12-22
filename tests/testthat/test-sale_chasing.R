@@ -40,6 +40,12 @@ test_that("incomplete data returns NAs unless removed", {
   expect_true(detect_chasing(c(chased_ratios, NA), na.rm = TRUE))
 })
 
+test_that("cdf and dist methods return expected output", {
+  expect_true(detect_chasing(chased_ratios, method = "cdf"))
+  expect_false(detect_chasing(sample_ratios, method = "cdf"))
+  expect_true(detect_chasing(chased_ratios, method = "dist"))
+})
+
 test_that("warnings thrown when expected", {
   expect_warning(detect_chasing(rnorm(29)))
 })
