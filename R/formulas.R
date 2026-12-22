@@ -351,8 +351,8 @@ calc_vei <- function(assessed, sale_price, alpha = 0.10) {
   median_diff <- group_median[group_n] - group_median[1]
   vei <- 100 * median_diff / sample_median
 
-  # Standard error of the log median ratio for each group, converted back to
-  # the raw scale. sqrt(pi / 2).
+  # Standard error of each group's median ratio, estimated on the log scale.
+  # sqrt(pi / 2) converts the standard error of a mean to that of a median
   group_se <- vapply(
     groups,
     function(x) sqrt(pi / 2) * stats::sd(log(x)) / sqrt(length(x)),
