@@ -10,29 +10,29 @@ knitr::opts_chunk$set(
 )
 ```
 
-AssessR's primary use is to conduct sales ratio studies. In this vignette, we demonstrate that process using real data from the Cook County Assessor's Office (CCAO). The CCAO publishes assessments and sales on the [Cook County Open Data Portal](https://datacatalog.cookcountyil.gov/browse?tags=cook+county+assessor).
+AssessR's primary use is to conduct sales ratio studies. In this vignette, we demonstrate that process using real data from the Cook County Assessor's Office (CCAO). The CCAO publishes assessments and sales on the [Cook County Open Data Portal](https://datacatalog.cookcountyil.gov/stories/s/gzdr-q7c4).
 
 ## Basics of sales ratio studies
 
-A sales ratio is the ratio of the assessor's estimate of a property's value to the sale price of a property. A sales ratio study is a report on how accurately and fairly an assessor predicted property values. The CCAO has a [rigorous set of rules](https://github.com/ccao-data/wiki/blob/master/SOPs/Sales-Ratio-Studies.md) that govern how sales ratios studies are conducted.
+A sales ratio is the ratio of the assessor's estimate of a property's value to the sale price of a property. A sales ratio study is a report on how accurately and fairly an assessor predicted property values. The CCAO has a [rigorous set of rules](https://github.com/ccao-data/wiki/blob/master/SOPs/Sales-Ratio-Studies.md) that govern how sales ratio studies are conducted. These are informed by the International Association of Assessing Officers (IAAO) [Standard on Ratio Studies](https://www.iaao.org/wp-content/uploads/Standard_on_Ratio_Studies.pdf).
 
 In general, there are five important statistics produced in sales ratio studies, listed in **bold** in the table below. It is important to understand that these statistics are calculated based on properties that sell. In most jurisdictions, the number of properties that sell in any single year is a very small percentage of the overall number of properties. In order to characterize the quality of the assessment role in a jurisdiction, we draw an inference from this small number of properties.
 
-| Statistic               | Acceptable Range | Interpretation                                                                                                                     |
-|------------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------|
-| **COD**                 | 5 - 15           | How often properties with the *same* sale price receive the same predicted market value. Lower CODs indicate more fairness between similarly priced properties.                            |
-| **PRD**                 | .98 - 1.03       | How often properties with *different* sale prices receive the proportionately different predicted market values. Lower PRDs indicate more fairness between low and high-priced properties. |
-| **PRB**                 | -.05 - .05       | PRB is a different approach to measuring fairness across homes with different sale prices.                                                                                                 |
-| **Median Ratio**        | .9 - 1.1      | The median ratio measures whether the most common ratios accurately reflect sale prices.                                                                                                    |
-| MKI                     | .95 - 1.05        | Measures the difference in inequality between assessed valuations and sale prices.                                               |
-| **VEI**                 | -10 - 10         | Measures vertical equity by comparing the median ratio of the lowest-value properties to that of the highest-value properties. Negative values indicate regressivity and positive values indicate progressivity. |
-| Sales Chasing (E.4)     | $\le$ 5%         | Measures the degree to which the statistics above are *true* reflections of the quality of assessments.                          |
+| Statistic                            | Acceptable Range | Interpretation                                                                                                                     |
+|--------------------------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------|
+| **Median Ratio**                     | .9 to 1.1        | A measure of overall assessment accuracy. Calculated as the middle ratio of all ratios of assessed valuations to sale prices.      |
+| **Coefficient of Dispersion (COD)**  | 5 to 15          | A measure of uniformity, or variability among ratios. Calculated as the average absolute percentage deviation of the ratios from the median ratio. Too-low CODs may be suspect and possibly indicative of non-representative samples, model overfitting, or the selective revaluation of sold parcels. |
+| **Vertical Equity Indicator (VEI)**  | -10 to 10 (Including 90% Confidence Interval)       | Measures vertical equity by comparing the median ratio of the lowest-value properties to that of the highest-value properties. Negative values indicate regressivity and positive values indicate progressivity. |
+| **Price-Related Bias (PRB)**         | -.05 to .05      | A measure of vertical equity, or assessment fairness across different sale prices. Calculated as the percentage change in assessment ratios each time values double or are halved. A PRB between -0.05 and 0.05 (i.e. -5% to 5%) indicates good equity. A PRB greater than 0 indicates progressivity. |
+| **Price-Related Differential (PRD)** | .98 to 1.03      | A measure of vertical equity, or assessment fairness across different sale prices. Calculated as the ratio of the mean ratio to the weighted mean ratio. A PRD between 0.98 and 1.03 indicates good equity. A PRD less than 1 indicates progressivity. Note: this measure has disadvantages because of its sensitivity to outliers. |
+| MKI                                  | .95 to 1.05      | Measures the difference in inequality between assessed valuations and sale prices.                                                 |
+| Sales Chasing (E.4)                  | $\le$ 5%         | Measures the degree to which the statistics above are *true* reflections of the quality of assessments.                            |
 
 ### Interpretation of sales ratio statistics
 
 Suppose you have a jurisdiction with a median ratio of 1 and a COD of 20. This indicates that, on average, the assessor predicts the sale price of properties accurately, but with a high dispersion. To use the dart board analogy, the assessor's darts fall in a wide area centered around the bullseye. On the other hand, if the median ratio is greater than one, and the COD is lower than 10, this indicates that the assessor consistently over-estimates the value of properties in their jurisdiction.
 
-Suppose you have a jurisdiction with a low COD and high PRD/PRB. This indicates that the assessor consistently under-estimates higher value properties, and over-estimates lower value properties. Properties of similar value receive similar estimates, but there is structural inequality in the overall system.
+Suppose you have a jurisdiction with a low COD, a high PRD (above 1.03), a low PRB (below -0.05), and a low VEI (below -10, including its confidence interval). This indicates that the assessor tends to under-estimate higher value properties relative to lower value properties. Properties of similar value receive similar estimates, but there is structural inequality (regressivity) in the overall system.
 
 Finally, suppose you have a jurisdiction with CODs, PRDs, and PRBs all within the acceptable range, but there is strong evidence of selective appraisals. In this case, the sales value statistics should be disregarded, since they are based on a non-random selection of the underlying set of properties. They cannot be used to characterize the quality of the assessment role.
 
